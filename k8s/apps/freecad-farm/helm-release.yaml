@@ -45,7 +45,7 @@ spec:
           worker:
             image:
               repository: alpine
-              tag: "3.21"
+              tag: "3.25"
             command: ["/opt/freecad-turbo/bin/freecad-turbo-worker"]
             args:
               - "--mode=k3s-pull-worker"
