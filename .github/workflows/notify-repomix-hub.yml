@@ -1,0 +1,20 @@
+name: Trigger Repomix Hub Sync
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Déclencher le Hub Repomix (5e dépôt)
+        env:
+          HUB_DISPATCH_TOKEN: ${{ secrets.HUB_DISPATCH_TOKEN }}
+        run: |
+          curl -fsSL -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${HUB_DISPATCH_TOKEN}" \
+            "https://api.github.com/repos/jerome-gabarre/<NOM_DE_VOTRE_5EME_DEPOT>/dispatches" \
+            -d "{\"event_type\":\"repomix-sync\",\"client_payload\":{\"repo\":\"${GITHUB_REPOSITORY#*/}\"}}"
