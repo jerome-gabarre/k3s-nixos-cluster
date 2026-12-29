@@ -16,5 +16,5 @@ jobs:
           curl -fsSL -X POST \
             -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer ${HUB_DISPATCH_TOKEN}" \
-            "https://api.github.com/repos/jerome-gabarre/<NOM_DE_VOTRE_5EME_DEPOT>/dispatches" \
+            "https://api.github.com/repos/jerome-gabarre/FreeCAD-documentation/dispatches" \
             -d "{\"event_type\":\"repomix-sync\",\"client_payload\":{\"repo\":\"${GITHUB_REPOSITORY#*/}\"}}"
